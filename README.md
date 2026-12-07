@@ -1,6 +1,8 @@
 # MLOps: from notebook to deployed model
 
- prendre le CNN du projet 2 (digits classifier) et le déployer proprement : tracking d'expériences, API de serving, containerisation.
+> **English summary.** End-to-end deployment of a CNN digit classifier: experiment tracking with MLflow, a FastAPI serving layer and Docker containerisation.
+
+Déploiement du CNN du projet digits classifier : suivi d'expériences, API de serving et containerisation.
 
 ## Objectif
 
