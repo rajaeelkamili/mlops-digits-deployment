@@ -1,5 +1,7 @@
 # MLOps: from notebook to deployed model
 
+[![CI](https://github.com/rajaeelkamili/mlops-digits-deployment/actions/workflows/ci.yml/badge.svg)](https://github.com/rajaeelkamili/mlops-digits-deployment/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 > **English summary.** End-to-end deployment of a CNN digit classifier: experiment tracking with MLflow, a FastAPI serving layer and Docker containerisation.
 
 Déploiement du CNN du projet digits classifier : suivi d'expériences, API de serving et containerisation.
@@ -9,6 +11,14 @@ Déploiement du CNN du projet digits classifier : suivi d'expériences, API de s
 Passer de "un script qui imprime un résultat" à "un modèle qui tourne en continu et qu'on peut interroger" — la compétence qui différencie un ingénieur ML d'un data scientist pur.
 
 ## Architecture
+
+```mermaid
+flowchart LR
+  T[train_tracked.py<br/>3 configs, seed 42] --> ML[(MLflow runs)]
+  ML --> B[best_model.pt + .json]
+  B --> S[serve.py FastAPI<br/>/predict, /docs]
+  S --> DK[Docker image]
+```
 
 ```
 train_tracked.py  →  MLflow (tracking + registre des runs)
