@@ -1,5 +1,5 @@
 """
-Projet 5 (partie 2/3) — MLOps : servir le modèle via une API FastAPI.
+MLOps : servir le modèle via une API FastAPI.
 
 Différence avec avoir juste un script train.py : ici le modèle tourne
 en continu, prêt à répondre à des requêtes -- c'est ce qui permet à
@@ -70,7 +70,7 @@ def load_model():
         meta_path = MODELS_DIR / "best_model.json"
         if not local_path.exists():
             raise RuntimeError(
-                f"{local_path} introuvable : lance d'abord `python train_tracked.py` "
+                f"{local_path} introuvable : lancer d'abord `python train_tracked.py` "
                 "(il exporte le meilleur modèle dans models/)."
             )
         if meta_path.exists():
