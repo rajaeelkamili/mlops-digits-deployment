@@ -1,5 +1,5 @@
 """
-Projet 5 (partie 1/3) — MLOps : tracking d'expériences avec MLflow.
+MLOps : tracking d'expériences avec MLflow.
 
 Différence avec les projets précédents : au lieu de juste imprimer les
 résultats dans le terminal (et les oublier), chaque run d'entraînement
@@ -116,7 +116,7 @@ def train_and_log(epochs=15, lr=0.001, batch_size=32):
 def export_best(runs):
     """Copie le meilleur modèle dans models/ : c'est CE fichier que l'API charge par défaut.
 
-    Les artifacts MLflow gardent des chemins absolus (propres à ta machine) ; un
+    Les artifacts MLflow gardent des chemins absolus (propres à chaque machine) ; un
     dossier models/ versionné dans Git fonctionne partout, y compris dans Docker.
     """
     run_id, accuracy, params = max(runs, key=lambda r: r[1])
