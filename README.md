@@ -74,6 +74,15 @@ docker build -t digits-classifier-api .
 docker run -p 8000:8000 digits-classifier-api
 ```
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Les tests tournent aussi dans la CI à chaque push. Ils rejouent le jeu de test sur le modèle servi et vérifient que son accuracy correspond à celle enregistrée.
+
 ## Prochaines améliorations possibles
 
 - Déployer le container sur un service cloud (Railway, Render, AWS ECS)
